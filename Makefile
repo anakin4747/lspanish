@@ -20,7 +20,7 @@ CFLAGS ?= \
 	-fcf-protection=full
 
 build/lspanish: src/main.c | build
-	$(CC) $(CFLAGS) -o $@ $<
+	bear --append -- $(CC) $(CFLAGS) -o $@ $<
 
 build:
 	mkdir build
@@ -31,4 +31,5 @@ install: build/lspanish
 
 .PHONY: clean
 clean:
-	rm -rf build
+	rm -rf build compile_commands.json
+
