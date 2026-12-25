@@ -22,6 +22,9 @@ CFLAGS ?= \
 build/lspanish: src/main.c | build
 	bear --append -- $(CC) $(CFLAGS) -o $@ $<
 
+build/tests: tests/test_lspanish.c | build
+	bear --append -- $(CC) $(CFLAGS) -lcmocka -o $@ $<
+
 build:
 	mkdir build
 
@@ -33,3 +36,6 @@ install: build/lspanish
 clean:
 	rm -rf build compile_commands.json
 
+.PHONY: test
+test: build/tests
+	./build/tests

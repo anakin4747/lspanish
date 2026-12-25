@@ -21,6 +21,12 @@
           bear
         ];
 
+        doCheck = true;
+        checkTarget = "test";
+        nativeCheckInputs = with pkgs; [
+          cmocka
+        ];
+
         makeFlags = [ "PREFIX=$(out)" ];
       };
 
