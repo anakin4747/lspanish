@@ -23,3 +23,10 @@ also gender
 Dignostics for common errors and misspellings
 
 Look up most common mistakes when learning spanish to capture these
+
+---
+
+Make the language server have a hard cap on the amount of memory it can consume
+to prevent runaway memory leaks:
+
+    OS-Level Hard Cap: setrlimit(RLIMIT_AS, ...)
