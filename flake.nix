@@ -23,9 +23,10 @@
         ];
 
         doCheck = true;
-        checkTarget = "test";
+        checkTarget = "all-tests";
         nativeCheckInputs = with pkgs; [
           cmocka
+          valgrind
         ];
 
         makeFlags = [ "PREFIX=$(out)" ];
@@ -37,7 +38,6 @@
         packages = with pkgs; [
           clang-tools
           gdb
-          valgrind
         ];
       };
     };

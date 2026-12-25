@@ -42,3 +42,13 @@ clean:
 .PHONY: test
 test: build/tests
 	./build/tests
+
+.PHONY: all-tests
+all-tests: test build/lspanish
+	valgrind \
+		--leak-check=full \
+		--show-leak-kinds=all \
+		--track-origins=yes \
+		--error-exitcode=1 \
+		build/lspanish
+
