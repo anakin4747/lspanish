@@ -1,6 +1,6 @@
 
-ifndef IN_NIX_SHELL
-$(error IN_NIX_SHELL is not set, run nix develop first)
+ifeq ($(IN_NIX_SHELL)$(NIX_BUILD_TOP),)
+$(warning BUILD IS NOT USING NIX)
 endif
 
 PREFIX ?= /usr/local
