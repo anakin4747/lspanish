@@ -19,6 +19,7 @@
         nativeBuildInputs = with pkgs; [
           gnumake
           bear
+          pkg-config
         ];
 
         doCheck = true;

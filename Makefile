@@ -23,7 +23,10 @@ build/lspanish: src/main.c | build
 	bear --append -- $(CC) $(CFLAGS) -o $@ $<
 
 build/tests: tests/test_lspanish.c | build
-	bear --append -- $(CC) $(CFLAGS) -lcmocka -o $@ $<
+	bear --append -- \
+		$(CC) \
+			$(CFLAGS) $(shell pkg-config --cflags cmocka) \
+			-o $@ $< $(shell pkg-config --libs cmocka)
 
 build:
 	mkdir build
