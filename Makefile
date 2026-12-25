@@ -1,4 +1,8 @@
 
+ifndef IN_NIX_SHELL
+$(error IN_NIX_SHELL is not set, run nix develop first)
+endif
+
 PREFIX ?= /usr/local
 CC ?= gcc
 CFLAGS ?= \
