@@ -47,8 +47,8 @@ uninstall:
 clean:
 	rm -rf build compile_commands.json result
 
-.PHONY: test
-test: build/tests
+.PHONY: test tests
+test tests: build/tests
 	./build/tests
 
 .PHONY: all-tests
