@@ -37,3 +37,8 @@ So some things that need to be done for this project:
 - Parsing
 - Gathering of Spanish language rules and semantics
 - Rule checking
+
+---
+
+-h|--help shows help
+-v|--version shows build commit and verison
