@@ -30,3 +30,10 @@ Make the language server have a hard cap on the amount of memory it can consume
 to prevent runaway memory leaks:
 
     OS-Level Hard Cap: setrlimit(RLIMIT_AS, ...)
+
+---
+
+So some things that need to be done for this project:
+- Parsing
+- Gathering of Spanish language rules and semantics
+- Rule checking
