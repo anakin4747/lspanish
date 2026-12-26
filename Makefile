@@ -41,7 +41,7 @@ install: build/lspanish
 
 .PHONY: clean
 clean:
-	rm -rf build compile_commands.json
+	rm -rf build compile_commands.json result
 
 .PHONY: test
 test: build/tests
