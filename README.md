@@ -39,3 +39,9 @@ install from source:
 git clone https://github.com/anakin4747/lspanish
 make -C lspanish install
 ```
+
+uninstall:
+
+```sh
+make -C lspanish uninstall
+```

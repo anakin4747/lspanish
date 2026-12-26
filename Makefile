@@ -39,6 +39,10 @@ build:
 install: build/lspanish
 	install -Dm755 build/lspanish $(PREFIX)/bin/lspanish
 
+.PHONY: uninstall
+uninstall:
+	 rm $(PREFIX)/bin/lspanish
+
 .PHONY: clean
 clean:
 	rm -rf build compile_commands.json result
