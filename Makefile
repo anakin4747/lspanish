@@ -5,7 +5,7 @@ GREEN := $(shell printf '\033[32m')
 RESET := $(shell printf '\033[0m')
 $(warning $(RED)BUILD IS NOT USING NIX, BUILD MAY FAIL$(RESET))
 $(warning $(RED)YOU MUST SORT OUT DEPENDENCIES YOURSELF IF NOT USING NIX$(RESET))
-$(warning $(GREEN)JUST CHOOOSE NIX: nix develop$(RESET))
+$(warning $(GREEN)JUST CHOOOSE NIX: run nix develop then make$(RESET))
 endif
 
 PREFIX ?= /usr/local
