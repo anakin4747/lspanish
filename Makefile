@@ -23,6 +23,8 @@ CFLAGS ?= \
 	-Wstrict-prototypes \
 	-Wundef \
 	-fcf-protection=full \
+	-MMD -MP -MF $@.d \
+	-Isrc -Itests \
 	-DGIT_COMMIT=\"$(shell git rev-parse HEAD)\" \
 	-DGIT_TAG=\"$(shell git tag)\" \
 	$(shell pkg-config --cflags --libs hunspell)
@@ -30,10 +32,10 @@ CFLAGS ?= \
 build/lspanish: src/main.c | build
 	bear --append -- $(CC) $(CFLAGS) -o $@ $<
 
-build/tests: tests/test_main.c | build
+build/tests: tests/test_main.c build/lspanish
 	bear --append -- \
 		$(CC) \
-			$(CFLAGS) $(shell pkg-config --cflags cmocka) \
+			$(CFLAGS) -Itests $(shell pkg-config --cflags cmocka) \
 			-o $@ $< $(shell pkg-config --libs cmocka)
 
 build:
@@ -56,7 +58,7 @@ test tests: build/tests
 	./build/tests
 
 .PHONY: all-tests
-all-tests: test build/lspanish
+all-tests: test
 	valgrind \
 		--leak-check=full \
 		--show-leak-kinds=all \
@@ -64,3 +66,4 @@ all-tests: test build/lspanish
 		--error-exitcode=1 \
 		build/lspanish
 
+-include $(wildcard build/*.d)
