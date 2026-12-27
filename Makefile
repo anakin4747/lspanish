@@ -2,9 +2,11 @@
 ifeq ($(IN_NIX_SHELL)$(NIX_BUILD_TOP),)
 RED := $(shell printf '\033[31m')
 BLUE := $(shell printf '\033[34m')
+GREEN := $(shell printf '\033[32m')
 RESET := $(shell printf '\033[0m')
 $(warning $(RED)BUILD IS NOT USING NIX, BUILD MAY FAIL$(RESET))
 $(warning $(BLUE)YOU MUST SORT OUT DEPENDENCIES YOURSELF IF NOT USING NIX$(RESET))
+$(warning $(GREEN)JUST CHOOOSE NIX: nix develop$(RESET))
 endif
 
 PREFIX ?= /usr/local
