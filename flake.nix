@@ -22,6 +22,10 @@
           pkg-config
         ];
 
+        buildInputs = with pkgs; [
+            hunspell
+        ];
+
         doCheck = true;
         checkTarget = "all-tests";
         nativeCheckInputs = with pkgs; [

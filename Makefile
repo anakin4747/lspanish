@@ -22,7 +22,8 @@ CFLAGS ?= \
 	-Wsign-conversion \
 	-Wstrict-prototypes \
 	-Wundef \
-	-fcf-protection=full
+	-fcf-protection=full \
+	$(shell pkg-config --cflags --libs hunspell)
 
 build/lspanish: src/main.c | build
 	bear --append -- $(CC) $(CFLAGS) -o $@ $<
