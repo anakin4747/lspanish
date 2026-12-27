@@ -24,6 +24,7 @@ CFLAGS ?= \
 	-Wundef \
 	-fcf-protection=full \
 	-DGIT_COMMIT=\"$(shell git rev-parse HEAD)\" \
+	-DGIT_TAG=\"$(shell git tag)\" \
 	$(shell pkg-config --cflags --libs hunspell)
 
 build/lspanish: src/main.c | build
