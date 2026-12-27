@@ -1,11 +1,10 @@
 
-#include "test_lspanish.h"
+#include "test_jsonrpc.h"
 #include <cmocka.h>
 
 int main(void) {
     const struct CMUnitTest tests[] = {
-        cmocka_unit_test(test_add_positive_numbers),
-        cmocka_unit_test(test_add_negative_numbers),
+        cmocka_unit_test(test_jsonrpc_parses_successfully),
     };
 
     return cmocka_run_group_tests(tests, NULL, NULL);
