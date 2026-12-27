@@ -23,6 +23,7 @@ CFLAGS ?= \
 	-Wstrict-prototypes \
 	-Wundef \
 	-fcf-protection=full \
+	-DGIT_COMMIT=\"$(shell git rev-parse HEAD)\" \
 	$(shell pkg-config --cflags --libs hunspell)
 
 build/lspanish: src/main.c | build
